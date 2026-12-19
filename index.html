@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akış — PDF ve Metin Okuyucu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <section id="pdf-preview" class="pdf-preview" aria-label="PDF önizlemesi" hidden>
+    <div class="preview-toolbar">
+      <div id="preview-drag" class="preview-drag" tabindex="0" role="button" aria-label="PDF penceresini taşı. Ok tuşlarını da kullanabilirsin."><span id="preview-page">PDF</span></div>
+      <button id="preview-toggle" class="preview-toggle" type="button" aria-label="PDF penceresini büyüt ve sabitle" aria-expanded="false" aria-controls="preview-scroll">⤢</button>
+    </div>
+    <button id="preview-follow" class="preview-follow" type="button" hidden>Okunan kelimeye dön</button>
+    <div id="preview-scroll" class="preview-scroll" tabindex="0" aria-label="PDF sayfaları. Kaydırarak gez, kelimeye tıklayarak seç."></div>
+    <p id="preview-note" class="preview-note">Büyütmek için üzerine gel</p>
+    <button id="preview-resize" class="preview-resize" type="button" aria-label="PDF penceresini boyutlandır. Sürükle veya ok tuşlarını kullan.">◢</button>
+  </section>
+  <main>
+    <header><a class="brand" href="./index.html">a<span>k</span>ış<span class="dot">.</span></a><span class="badge">KELİME KELİME, KENDİ HIZINDA</span></header>
+    <section class="intro"><p class="eyebrow">DAHA AZ DİKKAT DAĞINIKLIĞI</p><h1>Bir kelime.<br><span>Tam odak.</span></h1><p>PDF’ini seç veya metnini yaz, hızını ayarla.<br>Okumaya başla, gerisini akışa bırak.</p></section>
+    <section class="workspace" aria-label="PDF ve metin okuyucu">
+      <aside>
+        <h2>Okuma alanın</h2>
+        <label id="drop-zone" class="upload" for="pdf-file"><span class="upload-icon" aria-hidden="true">↑</span><strong>PDF dosyanı seç</strong><span>veya buraya sürükle</span><small>PDF · En fazla 50 MB</small></label>
+        <input id="pdf-file" class="file-input" type="file" accept=".pdf,application/pdf">
+        <div class="text-entry">
+          <label for="text-input">Veya doğrudan yazı ekle</label>
+          <textarea id="text-input" rows="5" placeholder="Okumak istediğin metni buraya yaz veya yapıştır…"></textarea>
+          <button id="load-text" class="text-button" type="button">Metni okumaya hazırla</button>
+        </div>
+        <p id="file-name" class="filename">Henüz PDF veya metin eklenmedi</p>
+        <div class="divider"></div>
+        <div class="label-row"><label for="speed">Okuma hızı</label><span><output id="speed-value">250</output> <small>kelime/dk</small></span></div>
+        <input id="speed" type="range" min="50" max="1000" step="10" value="250">
+        <div class="range-labels"><span>Yavaş</span><span>Hızlı</span></div>
+        <div class="presets" aria-label="Hız seçenekleri"><button data-speed="150">Rahat</button><button data-speed="250" class="selected">Dengeli</button><button data-speed="450">Hızlı</button></div>
+        <div class="divider"></div>
+        <label class="size-label" for="font-size">Yazı boyutu <output id="font-value">56 px</output></label>
+        <input id="font-size" type="range" min="28" max="88" step="2" value="56">
+        <button id="demo" class="demo">Örnek metinle dene <span aria-hidden="true">↗</span></button>
+        <p class="privacy">PDF ve metnin cihazında işlenir; sunucuya yüklenmez.</p>
+      </aside>
+      <div class="reader">
+        <div class="reader-top"><span id="state" class="state">HAZIR</span><span id="page-info">PDF VE METİN OKUYUCU</span></div>
+        <div class="stage"><span class="focus-mark top" aria-hidden="true"></span><div id="word">Merhaba.</div><span class="focus-mark bottom" aria-hidden="true"></span><p id="hint">İlk kelime için PDF seç veya metin ekle.</p></div>
+        <div class="reader-bottom"><div class="progress-label"><span id="word-count">0 / 0 kelime</span><span id="remaining">0 dk kaldı</span></div><label class="sr-only" for="progress">Okuma konumu</label><input id="progress" type="range" min="0" max="0" value="0" disabled>
+          <div class="controls"><button id="restart" class="icon-button" title="Başa dön" aria-label="Başa dön" disabled>↺</button><button id="previous" class="icon-button" title="Önceki kelime (Sol ok)" aria-label="Önceki kelime" disabled>←</button><button id="play" class="play" disabled>▶ Başlat</button><button id="next" class="icon-button" title="Sonraki kelime (Sağ ok)" aria-label="Sonraki kelime" disabled>→</button></div>
+          <p class="shortcuts"><kbd>Boşluk</kbd> başlat / duraklat <span>·</span> <kbd>←</kbd> <kbd>→</kbd> kelime değiştir</p>
+        </div>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite">Hazır olduğunda başlayalım.</p>
+    <footer><span>Küçük adımlar, uzun hikâyeler.</span><span>AKIŞ / ODAKLI OKUMA</span></footer>
+  </main>
+</body>
+</html>
